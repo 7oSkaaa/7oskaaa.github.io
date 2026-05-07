@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting...</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      // Redirect /Portfolio/* -> /portfolio/*
+      var fixed = path.replace(/^\/Portfolio(\/.*)?$/, function (_, rest) {
+        return '/portfolio' + (rest || '/');
+      });
+      if (fixed !== path) {
+        window.location.replace(
+          window.location.origin + fixed + window.location.search + window.location.hash
+        );
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>
